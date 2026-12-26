@@ -1,4 +1,3 @@
-
 name: Build 88 Accepter Customer APK
 
 on:
@@ -26,10 +25,10 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract customer project
+      - name: Extract latest customer project
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -name '*Customer*Submission*.zip' | head -n 1)
-          test -n "$ZIP_FILE"
+          ZIP_FILE="88_Accepter_Customer_Status_Check_Update.zip"
+          test -f "$ZIP_FILE"
           mkdir extracted
           unzip -q "$ZIP_FILE" -d extracted
 
